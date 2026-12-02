@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<!-- {{name}} wallpaper: glyph specimen field, one row in the accent -->
+<rect width="3840" height="2160" fill="{{bg}}"/>
+<g font-family="OpenMono, monospace" font-size="72" xml:space="preserve">
+<text x="-21.6" y="86.4" fill="{{border}}">● ║ □ │ └ ╯ ╔ ◇ │ ╮ ▒ ┐ ┘ ┤ ├ └ █ ┘ ┤ │ ═ ▓ │ □ │ ▓ ┐ ╗ ◀ ├ ║ ╯ ═ ▶ ╝ ╔ ░ ◇ ╔ └ │ ▒ ╭ ╯ ┤ ●</text>
+<text x="-21.6" y="194.4" fill="{{border}}">┴ ┴ ◇ ▶ █ ╝ █ ┘ ▶ ╰ ╭ ○ ┬ ◀ └ ═ ╮ ├ ╚ ○ ║ ╭ ├ ┐ └ ● ○ ◆ ╭ ┴ └ ┘ ▼ ┼ └ │ ▶ ┬ ◀ ■ ◆ ─ ┴ ◆ ╚ ═</text>
+<text x="-21.6" y="302.4" fill="{{border}}">╭ │ ▒ ◀ ╗ █ □ □ ╭ ┘ ╚ ┬ □ ▼ ╗ ┤ ▼ ├ ◆ ■ ▓ ║ ┘ ╝ ║ ▓ ▓ ┌ ╭ ╝ ▲ ◀ ┌ ║ ├ ╯ ◇ ● ╗ ╮ │ ┴ □ □ □ □</text>
+<text x="-21.6" y="410.4" fill="{{border}}">╔ ┼ □ │ ░ └ ▒ ┬ ╚ ═ ○ │ ╔ ┌ ║ ╯ ╔ ◇ ─ └ ▒ ■ ║ ▲ ◆ ◇ ┼ ═ ═ ╭ ┴ ┼ ┼ ▶ ┘ ║ ╔ ○ ▲ ┼ ╚ ╰ ─ ▒ ╰ ◇</text>
+<text x="-21.6" y="518.4" fill="{{border}}">║ ╯ ─ ╰ ▶ ┘ ▲ ╰ ◇ ╚ ◆ ▓ ╯ ╯ ╮ ○ ▓ ░ █ □ ▓ ░ ╰ ╭ ◆ ─ ─ ▼ ┼ ▲ ░ ◆ ┬ ◆ ◇ ┘ ▓ ╔ ▓ ┼ ░ ○ ▒ ┼ ┌ ┼</text>
+<text x="-21.6" y="626.4" fill="{{border}}">◆ ┘ ═ ■ ░ ┼ ╝ ┤ ○ ┘ □ ┴ □ ┘ ╚ ╚ ╗ ─ ║ ┴ ║ ┼ ◆ ║ ╗ ─ ┌ ╔ ╰ ╗ ┤ ░ ▒ ─ ▲ ▒ ◀ ╮ █ ● ▲ ╯ ├ ╗ │ ◆</text>
+<text x="-21.6" y="734.4" fill="{{border}}">┴ ╰ ├ ╮ ╗ ╯ ║ ╰ ╮ ─ ┬ ╝ ┌ ║ ╝ ║ ┼ ═ │ ● ╰ ╰ ┼ ╔ │ █ ░ ▼ ┐ ╔ ╮ ┬ ─ └ ┬ ● ╮ ╮ ░ ▼ ┬ ╮ ╯ ┼ ╮ █</text>
+<text x="-21.6" y="842.4" fill="{{border}}">╰ ▲ ░ ┬ ╗ ├ ═ □ ┬ ● └ █ ┤ └ ▒ ▶ ═ ║ ◇ ║ ▲ ╗ ┴ ▓ ╔ □ ╭ ╚ ▓ ╚ ┤ ╮ □ ○ ├ ░ ◆ ● ┘ ◇ ─ ○ ┴ ┬ ─ ■</text>
+<text x="-21.6" y="950.4" fill="{{border_strong}}">○ ╰ ◀ ╮ └ ═ ▓ ╔ ┘ ▲ ▼ ┐ ╝ ▼ ╗ ┤ ▲ □ ║ ╯ ╮ ╭ ● ┘ ▼ │ ╝ ┤ └ ▼ ─ ┘ ▲ ┘ ▓ └ ▲ ═ ┴ ┌ ○ ├ ▼ ╗ ┐ ╰</text>
+<text x="-21.6" y="1058.4" fill="{{border_strong}}">█ ═ ╚ ▲ │ ╝ ░ ▶ ▶ ╰ ▒ ◀ ┬ ╮ ╝ ▼ ◆ ─ ▲ ┐ ┌ ─ ╮ ░ ╮ ┼ █ ┬ ╔ ┤ ╭ ╯ □ ╮ ▶ ▒ ▓ ○ ░ ╗ □ ◆ │ ╗ ┌ └</text>
+<text x="-21.6" y="1166.4" fill="{{border_strong}}">▲ ┤ ╚ │ ┘ ■ ╮ ◀ █ ◀ ┐ ┴ ╝ ╚ ▼ ┬ ┌ ▲ ◇ ○ ● █ ┐ ▶ ▒ ◆ ╝ ┌ ○ ■ ┘ ┼ ▼ ╮ ░ █ ╮ ┌ ┘ ▲ ┘ ║ □ ┐ □ ─</text>
+<text x="-21.6" y="1274.4" fill="{{accent}}">▶ ▶ ▓ ┘ ╰ ║ ■ ● ╭ ║ ◀ ║ ┐ ╮ ┤ ╮ ╗ ╰ ╮ ─ ▓ ┘ ─ ┐ ╗ ◇ ╔ ■ ┬ │ ─ ╯ █ ╭ ▲ ┌ ┴ └ ╮ ╯ ┘ ╰ └ ┼ ▲ └</text>
+<text x="-21.6" y="1382.4" fill="{{border_strong}}">▲ █ ▒ ▓ ┴ ╭ ■ └ ┼ ◀ ┐ ░ └ ║ ○ ▲ ▶ ╗ ┌ ┼ │ ╭ ▼ ╔ ▒ ╭ ◀ ╰ ◀ ┴ ┴ ┴ ═ ░ ▶ ┘ ┼ ─ ◀ ┴ └ ╮ ┬ ▼ ■ ▒</text>
+<text x="-21.6" y="1490.4" fill="{{border_strong}}">▒ └ ┘ ║ ╰ ▲ ◇ ╗ ╮ ▼ ═ ◇ ▓ ╭ ╭ □ ─ ╚ ┌ ╭ ┬ □ ▶ ║ ├ ◆ ■ ● ═ ○ ┌ ● ○ □ ═ ░ ┌ ◀ ▲ ◇ └ □ ■ └ ◇ ┤</text>
+<text x="-21.6" y="1598.4" fill="{{border_strong}}">▼ │ ▼ ╔ │ ◀ ║ █ ▼ ┤ ╮ ● ░ ◇ ┤ ─ □ ▒ ┘ │ ├ ┬ ╗ ◀ ╭ │ ╗ ╚ ┼ ├ ○ ◀ ▶ ▲ ▲ □ █ ▶ ┼ □ ═ ╚ ╚ └ ▒ ╮</text>
+<text x="-21.6" y="1706.4" fill="{{border}}">╭ ▓ ┬ ○ ┬ ┤ ╗ ░ █ ┘ ╝ ○ ┘ ● █ ◇ ▲ ░ ─ ├ ■ ├ ╰ ▒ ■ ▼ ○ │ ╭ ▼ ◇ ╗ ╮ ╰ ▒ ┘ ▼ █ ■ □ ┬ ┤ ▶ ─ ╗ ┐</text>
+<text x="-21.6" y="1814.4" fill="{{border}}">┤ ┼ ╭ ┌ └ □ ╰ ┴ ┬ █ ╔ ▓ ║ ║ ╰ ╔ ┴ ┘ ┐ ┌ ╗ ▓ ┐ ▶ ╗ ▲ ╰ ┤ ═ ╔ └ ▶ ╰ ░ ■ ▲ ▓ ┌ ┌ ╯ ▶ ┴ ▼ ● █ ┼</text>
+<text x="-21.6" y="1922.4" fill="{{border}}">╰ █ █ ─ ├ ▶ │ ─ ░ ╭ ├ ┘ ▲ ▓ ┤ ◇ ▓ ╭ ┐ ○ ├ ◇ □ ░ ┌ ◀ ╮ └ ▒ ╭ ░ ▶ ░ ▓ ┴ ▓ ▲ ◀ ╔ ╭ ╝ ▓ ╭ ├ │ ║</text>
+<text x="-21.6" y="2030.4" fill="{{border}}">□ │ ▒ ─ ║ ├ │ │ ╝ □ ┬ ● ═ ┘ ╚ ○ ░ ╝ ╰ ┴ ┐ ▶ ■ ◇ ○ ┬ ╚ ╔ ┌ ┘ ▼ ┘ ◆ ├ ═ ▒ ■ ◆ ▶ ┤ ┘ │ ┼ ░ ◇ ╯</text>
+<text x="-21.6" y="2138.4" fill="{{border}}">┬ ░ ● ◇ ┼ ─ ├ █ □ ┐ ■ ┐ ┴ └ │ ▲ ░ └ ○ ◇ ▼ ○ ┐ ▲ ● ▼ ▶ ┌ └ ─ ▓ ╔ ┼ ┴ ■ ▲ ┤ ╭ ╗ ╭ ╝ ┌ ▶ ║ █ ●</text>
+<text x="-21.6" y="2246.4" fill="{{border}}">● ┴ ◇ ┘ ╮ ░ □ ╚ █ ├ └ ┐ ┼ ╯ ● ╚ ┤ ╔ └ ▲ ┘ ▒ ╔ ├ ╭ ┬ ╝ ▓ ╗ ├ ┴ █ ╯ ═ ◀ ◀ ▼ ▼ ◇ ▲ ▲ ░ ┬ █ ╝ █</text>
+<text x="-21.6" y="2354.4" fill="{{border}}">█ ║ ◀ ░ ● └ □ ▲ █ ╮ ╰ ▓ ╔ ┴ ┐ ╔ ┌ ┼ ▓ ┬ ◇ ┐ ◀ ▓ ═ │ ░ ░ └ ◇ ╮ ╝ ┬ ▲ ┌ ╔ ◆ ▒ ┐ ◇ ○ ║ ┐ ▒ ▲ ┐</text>
+</g>
+<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{bg}}" stop-opacity="0.9"/><stop offset="0.35" stop-color="{{bg}}" stop-opacity="0"/><stop offset="0.65" stop-color="{{bg}}" stop-opacity="0"/><stop offset="1" stop-color="{{bg}}" stop-opacity="0.9"/></linearGradient></defs><rect width="3840" height="2160" fill="url(#v)"/>
+</svg>

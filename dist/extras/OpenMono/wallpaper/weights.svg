@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<!-- OpenMono wallpaper: the nine weights, Regular lit -->
+<rect width="3840" height="2160" fill="#0c0c0c"/>
+<g font-family="OpenMono, monospace">
+<text x="360" y="305" font-size="160" font-weight="100" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="305" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">100  Thin</text>
+<text x="360" y="505" font-size="160" font-weight="200" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="505" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">200  ExtraLight</text>
+<text x="360" y="705" font-size="160" font-weight="300" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="705" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">300  Light</text>
+<text x="360" y="905" font-size="160" font-weight="400" fill="#fafafa">OpenMono</text>
+<text x="3480" y="905" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">400  Regular</text>
+<rect x="1152" y="790" width="96" height="138" fill="#6b8fff"/>
+<text x="360" y="1105" font-size="160" font-weight="500" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="1105" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">500  Medium</text>
+<text x="360" y="1305" font-size="160" font-weight="600" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="1305" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">600  SemiBold</text>
+<text x="360" y="1505" font-size="160" font-weight="700" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="1505" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">700  Bold</text>
+<text x="360" y="1705" font-size="160" font-weight="800" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="1705" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">800  ExtraBold</text>
+<text x="360" y="1905" font-size="160" font-weight="900" fill="#4b4b4b">OpenMono</text>
+<text x="3480" y="1905" font-size="40" font-weight="400" text-anchor="end" fill="#8f8f8f">900  Black</text>
+</g>
+<line x1="360" y1="145" x2="3480" y2="145" stroke="#2e2e2e"/><line x1="360" y1="2005" x2="3480" y2="2005" stroke="#2e2e2e"/>
+</svg>

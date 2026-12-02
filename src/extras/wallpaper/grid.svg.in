@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <!-- {{name}} wallpaper: the cell grid of openmono.com, one blinking-cursor cell in the accent. -->
+  <defs>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect x="19" y="19" width="2" height="2" fill="{{border_strong}}" opacity="{{#dark}}0.55{{/dark}}{{#light}}0.8{{/light}}"/>
+    </pattern>
+    <pattern id="cells" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect x="0.5" y="0.5" width="39" height="39" fill="none" stroke="{{border}}" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="{{bg}}" stop-opacity="0"/>
+      <stop offset="1" stop-color="{{bg}}" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="{{bg}}"/>
+  <rect width="3840" height="2160" fill="url(#dots)"/>
+  <!-- a 12x5 cell block in the middle, like the glyph grid on the site -->
+  <rect x="1680" y="960" width="480" height="200" fill="url(#cells)"/>
+  <rect x="1680.5" y="960.5" width="479" height="199" fill="none" stroke="{{border_strong}}"/>
+  <!-- prompt chevron  >  drawn in cells -->
+  <g fill="{{weak}}">
+    <rect x="1720" y="1000" width="40" height="40"/>
+    <rect x="1760" y="1040" width="40" height="40"/>
+    <rect x="1720" y="1080" width="40" height="40"/>
+  </g>
+  <!-- cursor -->
+  <rect x="1840" y="1040" width="40" height="80" fill="{{accent}}"/>
+  <rect width="3840" height="2160" fill="url(#fade)"/>
+  <line x1="0" y1="2159.5" x2="3840" y2="2159.5" stroke="{{border}}"/>
+</svg>

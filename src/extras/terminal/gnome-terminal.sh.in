@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Adds (or updates) a "{{name}}" profile in GNOME Terminal and makes it the default.
+# Palette: the "opencode" screen scheme from openmono.com.
+set -euo pipefail
+command -v dconf >/dev/null || { echo "dconf not found, skipping terminal profile"; exit 0; }
+BASE=/org/gnome/terminal/legacy/profiles:
+UUID=$(dconf read "$BASE/openmono-uuid-{{name}}" 2>/dev/null | tr -d "'" || true)
+if [ -z "$UUID" ]; then
+  UUID=$(cat /proc/sys/kernel/random/uuid)
+  dconf write "$BASE/openmono-uuid-{{name}}" "'$UUID'"
+  LIST=$(dconf read "$BASE/list" || echo "[]")
+  [ -z "$LIST" ] && LIST="[]"
+  if [ "$LIST" = "[]" ] || [ "$LIST" = "@as []" ]; then NEW="['$UUID']"; else NEW="${LIST%]*}, '$UUID']"; fi
+  dconf write "$BASE/list" "$NEW"
+fi
+P="$BASE/:$UUID"
+dconf write "$P/visible-name" "'{{name}}'"
+dconf write "$P/use-system-font" "false"
+dconf write "$P/font" "'OpenMono Nerd 11'"
+dconf write "$P/use-theme-colors" "false"
+dconf write "$P/background-color" "'{{#dark}}#0c0c0c{{/dark}}{{#light}}#fbfbfb{{/light}}'"
+dconf write "$P/foreground-color" "'{{#dark}}#eeeeee{{/dark}}{{#light}}#161616{{/light}}'"
+dconf write "$P/bold-color-same-as-fg" "true"
+dconf write "$P/cursor-colors-set" "true"
+dconf write "$P/cursor-background-color" "'{{accent}}'"
+dconf write "$P/cursor-foreground-color" "'{{accent_fg}}'"
+dconf write "$P/cursor-shape" "'block'"
+dconf write "$P/highlight-colors-set" "true"
+dconf write "$P/highlight-background-color" "'{{accent}}'"
+dconf write "$P/highlight-foreground-color" "'{{accent_fg}}'"
+dconf write "$P/palette" "['{{#dark}}#161616{{/dark}}{{#light}}#3a3a3a{{/light}}', '{{red}}', '{{green}}', '{{yellow}}', '{{blue}}', '{{purple}}', '{{cyan}}', '{{#dark}}#aeaeae{{/dark}}{{#light}}#d2d2d2{{/light}}', '{{#dark}}#4b4b4b{{/dark}}{{#light}}#6b6b6b{{/light}}', '{{mix:red:white:0.2}}', '{{mix:green:white:0.2}}', '{{mix:yellow:white:0.2}}', '{{mix:blue:white:0.2}}', '{{mix:purple:white:0.2}}', '{{mix:cyan:white:0.2}}', '{{#dark}}#fafafa{{/dark}}{{#light}}#eeeeee{{/light}}']"
+dconf write "$P/scrollbar-policy" "'never'"
+dconf write "$P/audible-bell" "false"
+dconf write "$BASE/default" "'$UUID'"
+echo "GNOME Terminal profile '{{name}}' set as default."

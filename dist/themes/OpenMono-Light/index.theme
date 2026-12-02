@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=OpenMono-Light
+Comment=Monospace, square, neutral — inspired by openmono.com (light, blue accent)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=OpenMono-Light
+MetacityTheme=OpenMono-Light
+IconTheme=Papirus-Light
+CursorTheme=default
+ButtonLayout=:minimize,maximize,close

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<!-- OpenMono-Kinky-Light wallpaper: amber terminal tree listing (paper scheme in light variants) -->
+
+<rect width="3840" height="2160" fill="#f4efe3"/>
+<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#e6dfcf" opacity="0.35"/></pattern></defs><rect width="3840" height="2160" fill="url(#scan)"/>
+<g font-family="OpenMono, monospace" font-size="46" xml:space="preserve">
+<text x="360" y="710"><tspan fill="#6b6356">~/openmono &gt; </tspan><tspan fill="#1c1a17">tree -h --dirsfirst fonts</tspan></text>
+<text x="360" y="784"><tspan fill="#000000">fonts</tspan></text>
+<text x="360" y="858"><tspan fill="#6b6356">├── [ 160]  </tspan><tspan fill="#000000">OpenMono</tspan></text>
+<text x="360" y="932"><tspan fill="#6b6356">│   ├── [412K]  </tspan><tspan fill="#1c1a17">OpenMono-Thin.ttf</tspan></text>
+<text x="360" y="1006"><tspan fill="#6b6356">│   ├── [418K]  </tspan><tspan fill="#1c1a17">OpenMono-Regular.ttf</tspan></text>
+<text x="360" y="1080"><tspan fill="#6b6356">│   └── [421K]  </tspan><tspan fill="#1c1a17">OpenMono-Black.ttf</tspan></text>
+<text x="360" y="1154"><tspan fill="#6b6356">├── [ 160]  </tspan><tspan fill="#000000">OpenMonoKinky</tspan></text>
+<text x="360" y="1228"><tspan fill="#6b6356">│   └── [419K]  </tspan><tspan fill="#1c1a17">OpenMonoKinky-Regular.ttf</tspan></text>
+<text x="360" y="1302"><tspan fill="#6b6356">└── [ 128]  </tspan><tspan fill="#000000">OpenMonoNerd</tspan></text>
+<text x="360" y="1376"><tspan fill="#6b6356">    └── [2.4M]  </tspan><tspan fill="#1c1a17">OpenMonoNerd-Regular.ttf</tspan></text>
+<text x="360" y="1524"><tspan fill="#6b6356">3 directories, 184 files</tspan></text>
+<text x="360" y="1598"><tspan fill="#6b6356">~/openmono &gt; </tspan></text>
+</g>
+<rect x="718.8" y="1561.2" width="27.6" height="46.0" fill="#1c1a17"/>
+
+</svg>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name={{name}}
+Comment=Monospace, square, neutral — inspired by openmono.com ({{mode}}, {{accent_name}} accent)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme={{name}}
+MetacityTheme={{name}}
+IconTheme={{icon_theme}}
+CursorTheme=default
+ButtonLayout=:minimize,maximize,close

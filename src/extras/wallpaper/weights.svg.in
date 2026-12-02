@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<!-- {{name}} wallpaper: the nine weights, Regular lit -->
+<rect width="3840" height="2160" fill="{{bg}}"/>
+<g font-family="OpenMono, monospace">
+<text x="360" y="305" font-size="160" font-weight="100" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="305" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">100  Thin</text>
+<text x="360" y="505" font-size="160" font-weight="200" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="505" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">200  ExtraLight</text>
+<text x="360" y="705" font-size="160" font-weight="300" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="705" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">300  Light</text>
+<text x="360" y="905" font-size="160" font-weight="400" fill="{{strong}}">OpenMono</text>
+<text x="3480" y="905" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">400  Regular</text>
+<rect x="1152" y="790" width="96" height="138" fill="{{accent}}"/>
+<text x="360" y="1105" font-size="160" font-weight="500" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="1105" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">500  Medium</text>
+<text x="360" y="1305" font-size="160" font-weight="600" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="1305" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">600  SemiBold</text>
+<text x="360" y="1505" font-size="160" font-weight="700" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="1505" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">700  Bold</text>
+<text x="360" y="1705" font-size="160" font-weight="800" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="1705" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">800  ExtraBold</text>
+<text x="360" y="1905" font-size="160" font-weight="900" fill="{{border_strong}}">OpenMono</text>
+<text x="3480" y="1905" font-size="40" font-weight="400" text-anchor="end" fill="{{weak}}">900  Black</text>
+</g>
+<line x1="360" y1="145" x2="3480" y2="145" stroke="{{border}}"/><line x1="360" y1="2005" x2="3480" y2="2005" stroke="{{border}}"/>
+</svg>
