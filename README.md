@@ -1,82 +1,108 @@
-# OpenMono — tema para Linux Mint Cinnamon
+# OpenMono for Linux Mint Cinnamon
 
-Tema completo, hecho desde cero, basado en el diseño de [openmono.com](https://openmono.com):
-grises neutros, celdas cuadradas (radio 0), bordes de 1 px, un solo acento y la fuente
-monoespaciada **OpenMono** en toda la interfaz.
+A complete desktop theme, built from scratch, based on the look of
+[openmono.com](https://openmono.com): neutral greys, square cells (zero border
+radius), 1 px rules, a single accent colour, and the **OpenMono** monospace font
+across the whole interface.
 
-## Variantes
+![OpenMono dark](docs/screenshots/dark.png)
+![OpenMono light](docs/screenshots/light.png)
 
-Igual que en el sitio, el acento cambia según la familia de la fuente:
+> These screenshots are GTK 4 widgets rendered with the theme. Screenshots of the
+> Cinnamon panel, menu and lock screen are still to come. Contributions welcome.
 
-| Tema | Modo | Acento |
+## Variants
+
+As on the website, the accent colour follows the font family: OpenMono (blue),
+OpenMono Nerd (green) and OpenMono Kinky (pink). Each comes in dark and light.
+
+| Theme | Mode | Accent |
 |---|---|---|
-| `OpenMono` | oscuro | azul `#6b8fff` |
-| `OpenMono-Light` | claro | azul `#3b5cf6` |
-| `OpenMono-Nerd` / `-Light` | oscuro / claro | verde `#7fd88f` / `#2f8a4b` |
-| `OpenMono-Kinky` / `-Light` | oscuro / claro | rosa `#f64aab` / `#c83d8b` |
+| `OpenMono` / `OpenMono-Light` | dark / light | blue `#6b8fff` / `#3b5cf6` |
+| `OpenMono-Nerd` / `-Light` | dark / light | green `#7fd88f` / `#2f8a4b` |
+| `OpenMono-Kinky` / `-Light` | dark / light | pink `#f64aab` / `#c83d8b` |
 
-## Qué incluye
+![All six variants](docs/screenshots/variants.png)
 
-| Parte | Archivo | Cubre |
+## What's included
+
+| Part | File | Covers |
 |---|---|---|
-| Escritorio Cinnamon | `cinnamon/cinnamon.css` | panel, menú, applets, lista de ventanas, calendario, notificaciones, OSD, alt-tab, expo, diálogos, desklets, Looking Glass |
-| Bordes de ventana | `metacity-1/metacity-theme-3.xml` | Muffin: barra de título, botones dibujados como glifos, maximizado y en mosaico |
-| Apps GTK 3 | `gtk-3.0/gtk.css` | Nemo, xed, Configuración, Mint Update, etc. (más reglas propias de Nemo y xed) |
-| Apps GTK 4 / libadwaita | `gtk-4.0/gtk.css` | se enlaza en `~/.config/gtk-4.0` para que libadwaita también lo use |
-| Apps GTK 2 | `gtk-2.0/gtkrc` | apps antiguas, sin motores extra |
-| Terminal | perfil de GNOME Terminal | fuente OpenMono Nerd, paleta "opencode" del sitio |
-| Editor | esquema GtkSourceView | xed, gedit, gnome-text-editor |
-| Fondos | 4 diseños × 6 variantes, 4K | `grid` (cuadrícula de celdas), `tree` (la terminal ámbar del sitio), `glyphs` (campo de glifos), `weights` (los 9 grosores). Aparecen en Configuración → Fondos |
-| Pantalla de bloqueo | reglas `.csstage` en `gtk-3.0/gtk.css` | cinnamon-screensaver: campo de contraseña, avatar, botones, paneles; reloj en OpenMono Thin |
-| Pantalla de login | slick-greeter | opcional, con `--greeter`: tema, fuente, iconos y fondo |
-| Flatpak | overrides | las apps Flatpak también ven el tema |
+| Cinnamon desktop | `cinnamon/cinnamon.css` | panel, menu, applets, window list, calendar, notifications, OSD, alt-tab, expo, dialogs, desklets, Looking Glass |
+| Window borders | `metacity-1/metacity-theme-3.xml` | Muffin title bars, buttons drawn as glyphs, maximized and tiled states |
+| GTK 3 apps | `gtk-3.0/gtk.css` | Nemo, xed, System Settings, Update Manager and more, with extra rules for Nemo and xed |
+| GTK 4 / libadwaita apps | `gtk-4.0/gtk.css` | linked into `~/.config/gtk-4.0` so libadwaita apps follow the theme too |
+| GTK 2 apps | `gtk-2.0/gtkrc` | legacy apps, no extra engines needed |
+| Lock screen | `.csstage` rules in `gtk-3.0/gtk.css` | cinnamon-screensaver: password field, avatar, buttons and panels; clock in OpenMono Thin |
+| Login screen | slick-greeter | optional, with `--greeter`: theme, font, icons and background |
+| Terminal | GNOME Terminal profile | OpenMono Nerd font, the site's "opencode" palette |
+| Text editor | GtkSourceView scheme | xed, gedit, GNOME Text Editor |
+| Wallpapers | 4 designs × 6 variants, 4K | shown in System Settings → Backgrounds |
+| Flatpak | overrides | Flatpak apps see the theme too |
 
-## Instalar (en Linux Mint)
+## Wallpapers
+
+`grid` (the site's cell grid), `tree` (the site's amber terminal, paper scheme in
+light variants), `glyphs` (a field of box-drawing glyphs) and `weights` (all nine
+weights of the font). Each one is rendered for every variant.
+
+![Wallpapers](docs/screenshots/wallpapers.png)
+
+## Install (on Linux Mint)
 
 ```bash
+git clone https://github.com/davidyuno/openmono-cinnamon-theme
 cd openmono-cinnamon-theme
-./install.sh                       # instala todo y aplica OpenMono (oscuro)
-./install.sh -v OpenMono-Light     # otra variante
-./install.sh -w tree               # fondo: grid | tree | glyphs | weights
-./install.sh --greeter             # además, la pantalla de login (pide sudo)
+./install.sh                       # install everything and apply OpenMono (dark)
+./install.sh -v OpenMono-Light     # pick another variant
+./install.sh -w tree               # wallpaper: grid | tree | glyphs | weights
+./install.sh --greeter             # also theme the login screen (asks for sudo)
 ```
 
-Luego recarga Cinnamon con **Ctrl+Alt+Esc**, o cierra sesión.
+Then reload Cinnamon with **Ctrl+Alt+Esc**, or log out and back in.
 
-Recomendado: `sudo apt install papirus-icon-theme` antes de instalar. El instalador
-detecta Papirus y lo aplica; si no está, usa los iconos grises de Mint.
+Recommended: run `sudo apt install papirus-icon-theme` first. The installer
+detects Papirus and applies it; without it, it falls back to Mint's grey icons.
 
-Otras opciones: `--list`, `--no-apply` (solo copia archivos), `--no-fonts`,
+The installer downloads the OpenMono fonts from the official release. It also sets
+the UI, document, monospace, title bar, desktop and lock screen clock fonts.
+
+Other options: `--list`, `--no-apply` (copy files only), `--no-fonts`,
 `--no-terminal`, `--no-wallpaper`, `--no-gtk4`, `--no-flatpak`.
 
-### Desinstalar
+### Uninstall
 
 ```bash
 ./install.sh --uninstall
 ```
 
-Borra los temas, deshace el enlace de GTK 4 (restaura tu `gtk.css` anterior si había
-uno) y devuelve la apariencia a los valores por defecto. Deja las fuentes y el perfil
-de terminal.
+This removes the themes, unlinks GTK 4 (restoring your previous `gtk.css` if there
+was one), removes the wallpapers from the Backgrounds picker and resets appearance
+settings to their defaults. Fonts and the terminal profile are kept.
 
-## Modificar
+## Customize
 
-Todo se genera desde `src/` con una sola paleta en `build.py`:
+Everything is generated from `src/` with a single palette in `build.py`:
 
 ```bash
-python3 build.py              # regenera dist/ (las 6 variantes)
-python3 build.py OpenMono     # solo una
+python3 build.py              # regenerate dist/ (all six variants)
+python3 build.py OpenMono     # just one
 ```
 
-- Colores: `GREYS`, `ACCENTS` y `SEMANTIC` en `build.py` (los valores salen del CSS del sitio).
-- Para añadir una variante, agrega una línea en `VARIANTS`.
-- Las plantillas (`*.in`) usan `{{clave}}`, `{{clave@0.3}}` (rgba), `{{mix:a:b:0.2}}`
-  y bloques `{{#dark}}…{{/dark}}` / `{{#light}}…{{/light}}`.
-- Para generar los PNG (miniatura, fondos) hace falta `rsvg-convert` (`sudo apt install librsvg2-bin`)
-  y la fuente OpenMono instalada (los fondos llevan texto). Los de `dist/` ya vienen generados.
+- Colours live in `GREYS`, `ACCENTS` and `SEMANTIC` in `build.py`. The values come from the website's CSS.
+- To add a variant, add a line to `VARIANTS`.
+- Templates (`*.in`) use `{{key}}`, `{{key@0.3}}` (rgba), `{{mix:a:b:0.2}}`
+  and `{{#dark}}…{{/dark}}` / `{{#light}}…{{/light}}` blocks.
+- Rendering the PNGs (thumbnail, wallpapers) needs `rsvg-convert`
+  (`sudo apt install librsvg2-bin`) and the OpenMono font installed, because the
+  wallpapers contain text. The PNGs in `dist/` are already built.
 
-## Créditos
+## License
 
-- Fuente OpenMono, de Anomaly — [SIL Open Font License 1.1](https://github.com/anomalyco/openmono).
-  El instalador la descarga del release oficial; no se redistribuye aquí.
-- Paleta y estilo tomados de openmono.com. Este tema no es un proyecto oficial de Anomaly.
+The theme is licensed under the [GNU General Public License v3.0](LICENSE).
+
+The OpenMono font is by Anomaly, under the
+[SIL Open Font License 1.1](https://github.com/anomalyco/openmono). It is not
+included in this repository: the installer downloads it from the official release.
+
+The palette and style are based on openmono.com. This is not an official Anomaly project.
