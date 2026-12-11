@@ -1,0 +1,29 @@
+{
+  "name": "OpenMono Light",
+  "base": "light-daltonized",
+  "overrides": {
+    "claude": "#3b5cf6",
+    "claudeShimmer": "#1f6feb",
+    "text": "#161616",
+    "inverseText": "#fbfbfb",
+    "inactive": "#6b6b6b",
+    "subtle": "#d2d2d2",
+    "suggestion": "#3b5cf6",
+    "permission": "#3b5cf6",
+    "permissionShimmer": "#1f6feb",
+    "remember": "#3b5cf6",
+    "promptBorder": "#d2d2d2",
+    "promptBorderShimmer": "#6b6b6b",
+    "bashBorder": "#b07a00",
+    "planMode": "#1f8a96",
+    "ide": "#3b5cf6",
+    "userMessageBackground": "#eeeeee",
+    "bashMessageBackgroundColor": "#eeeeee",
+    "memoryBackgroundColor": "#eeeeee",
+    "selectionBg": "#d2d2d2",
+    "briefLabelYou": "#6b6b6b",
+    "briefLabelClaude": "#3b5cf6",
+    "rate_limit_fill": "#3b5cf6",
+    "rate_limit_empty": "#d2d2d2"
+  }
+}

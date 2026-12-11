@@ -1,0 +1,29 @@
+{
+  "name": "OpenMono",
+  "base": "dark-daltonized",
+  "overrides": {
+    "claude": "#6b8fff",
+    "claudeShimmer": "#9ab4ff",
+    "text": "#eeeeee",
+    "inverseText": "#0c0c0c",
+    "inactive": "#8f8f8f",
+    "subtle": "#4b4b4b",
+    "suggestion": "#6b8fff",
+    "permission": "#6b8fff",
+    "permissionShimmer": "#9ab4ff",
+    "remember": "#6b8fff",
+    "promptBorder": "#4b4b4b",
+    "promptBorderShimmer": "#8f8f8f",
+    "bashBorder": "#ffb000",
+    "planMode": "#56b6c2",
+    "ide": "#6b8fff",
+    "userMessageBackground": "#1a1a1a",
+    "bashMessageBackgroundColor": "#1a1a1a",
+    "memoryBackgroundColor": "#1a1a1a",
+    "selectionBg": "#2e2e2e",
+    "briefLabelYou": "#8f8f8f",
+    "briefLabelClaude": "#6b8fff",
+    "rate_limit_fill": "#6b8fff",
+    "rate_limit_empty": "#4b4b4b"
+  }
+}

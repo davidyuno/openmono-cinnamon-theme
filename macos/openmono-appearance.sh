@@ -45,6 +45,9 @@ suffix=""; [ "${h:-0}" -gt "${w:-1}" ] && suffix=-portrait
 gs org.cinnamon.desktop.background picture-uri "file://$DATA/openmono-theme/wallpapers/OpenMono/$WP$suffix.png"
 gs org.cinnamon.desktop.background picture-options zoom
 
+G="$HOME/.local/share/openmono-theme/terminal/gnome-terminal-colors.sh"
+[ -x "$G" ] && "$G" "$mode"
+
 if command -v plank >/dev/null; then
   dconf write /net/launchpad/plank/docks/dock1/theme "'$T'"
   pkill -x plank || true; sleep 0.5; setsid -f plank >/dev/null 2>&1

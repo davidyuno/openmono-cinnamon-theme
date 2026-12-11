@@ -162,3 +162,8 @@ The palette and style are based on openmono.com. This is not an official Anomaly
 Third-party pieces: the sounds are [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds)
 (CC0, see `desktop/sounds/KENNEY-LICENSE.txt`); `desktop/applets/power@cinnamon.org` is a modified copy
 of Cinnamon's power applet (GPL). Icons are rendered locally from the glyphs of the installed font.
+
+## Terminal
+
+`desktop/terminal/install-terminal.sh` themes Ghostty (dark and light), GNOME Terminal, `ls`/eza, tmux and
+Claude Code (then pick *OpenMono* in `/theme`).
