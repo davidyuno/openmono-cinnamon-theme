@@ -291,7 +291,7 @@ class MacGreeter:
         u = max(self.H / 1080.0, 0.55)
 
         settings = Gtk.Settings.get_default()
-        settings.set_property("gtk-cursor-theme-name", "DMZ-Black")
+        settings.set_property("gtk-cursor-theme-name", "OpenMono-Cursors")
         settings.set_property("gtk-cursor-theme-size", 24)
         settings.set_property("gtk-icon-theme-name", "Papirus-Dark")
         settings.set_property("gtk-font-name", "OpenMono 11")

@@ -33,6 +33,7 @@ install_greeter() {
   fc-cache -f /usr/local/share/fonts/OpenMono >/dev/null
   python3 "$HERE/../desktop/wallpaper/make-openmono-dots.py" "$BG" >/dev/null
   chmod 644 "$BG"
+  if [ -d "$USER_HOME/.icons/OpenMono-Cursors" ]; then rm -rf /usr/share/icons/OpenMono-Cursors; cp -a "$USER_HOME/.icons/OpenMono-Cursors" /usr/share/icons/; chmod -R a+rX /usr/share/icons/OpenMono-Cursors; fi
   install -m 755 "$HERE/greeter/openmono-greeter.py" "$GREETER"
   printf '#!/bin/sh\n# falls back to slick-greeter if the OpenMono greeter fails\n%s || exec /usr/sbin/slick-greeter\n' "$GREETER" > "$GREETER-session"
   chmod 755 "$GREETER-session"
@@ -73,6 +74,7 @@ install_lockscreen() {
 undo() {
   say "Reverting"
   rm -f "$LDCONF" "$XGREETER" "$GREETER" "$GREETER-session"
+  rm -rf /usr/share/icons/OpenMono-Cursors
   if [ -f "$GRUB_DEF.bak-openmono" ]; then cp "$GRUB_DEF.bak-openmono" "$GRUB_DEF"; rm -rf "$GRUB_DIR"; update-grub; fi
   if [ -d "$PLY" ]; then
     update-alternatives --remove default.plymouth "$PLY/openmono-spinner.plymouth" || true

@@ -1,0 +1,6 @@
+{
+    "uuid": "openmono-desktop@local",
+    "name": "OpenMono Desktop",
+    "description": "Mission Control, App Expose, Launchpad and multi-monitor handling for the OpenMono mac-like layout",
+    "cinnamon-version": ["6.4", "6.6"]
+}

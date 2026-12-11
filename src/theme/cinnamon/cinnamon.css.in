@@ -2525,3 +2525,9 @@ StEntry .hint-text {
 .appmenu-category-button-selected { background-color: {{accent@0.18}}; }
 .appmenu-category-button:hover { background-color: {{base}}; }
 .appmenu-category-button-greyed { color: {{faint}}; }
+
+/* quick settings applet: power button glyphs follow the variant */
+.qs-power-btn { color: {{strong}}; }
+.qs-popup .popup-menu-item:hover,
+.qs-popup .popup-menu-item:active,
+.qs-popup .popup-menu-item:hover StLabel { color: {{strong}}; }

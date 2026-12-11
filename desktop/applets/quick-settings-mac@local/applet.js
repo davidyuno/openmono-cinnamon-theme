@@ -252,13 +252,12 @@ class QuickSettingsApplet extends Applet.IconApplet {
             this._refs.rot
         );
 
-        // Dark Mode (alterna entre presets de theme-switch: macos / macos-light)
+        // Dark Mode: OpenMono oscuro <-> claro. Solo cambia la apariencia (no toca barra, applets ni dock)
         this._addSwitchRow(
             "Dark Mode",
             "weather-clear-night-symbolic",
             function (state) {
-                let preset = state ? "macos" : "macos-light";
-                _runShell(GLib.get_home_dir() + "/bin/theme-switch apply " + preset);
+                _runShell(GLib.get_home_dir() + "/.local/share/openmono-theme/bin/openmono-appearance.sh " + (state ? "dark" : "light"));
             },
             this._refs.dark
         );
@@ -337,12 +336,12 @@ class QuickSettingsApplet extends Applet.IconApplet {
             }
         );
 
-        // Dark Mode (lee tema actual del icon-theme: si MacTahoe-dark -> on)
+        // Dark Mode: encendido salvo que el tema activo sea una variante clara
         _spawnAsyncOutput(
             "gsettings get org.cinnamon.desktop.interface gtk-theme",
             function (out) {
                 if (refs.dark.item)
-                    refs.dark.item.setToggleState(out.indexOf("Dark") !== -1);
+                    refs.dark.item.setToggleState(out.indexOf("Light") === -1);
             }
         );
     }

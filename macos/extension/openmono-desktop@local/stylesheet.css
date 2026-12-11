@@ -1,0 +1,20 @@
+.om-backdrop { background-color: #0c0c0c; }
+.om-shade { background-color: rgba(12, 12, 12, 0.72); }
+.om-space { background-color: #161616; }
+.om-space-ring { border: 1px solid #4b4b4b; }
+.om-space-ring:hover { border: 2px solid #8f8f8f; }
+.om-space-active, .om-space-active:hover { border: 2px solid #6b8fff; }
+.om-space-ring:drop { border: 3px solid #6b8fff; background-color: rgba(107, 143, 255, 0.35); }
+.om-space-label { color: #dbdbdb; font-size: 9pt; text-align: center; }
+.om-space-add { background-color: #161616; border: 1px solid #4b4b4b; color: #eeeeee; font-size: 18pt; }
+.om-space-add:hover { border-color: #6b8fff; background-color: rgba(107, 143, 255, 0.2); }
+.om-ring { border: 3px solid #6b8fff; }
+.om-title { color: #eeeeee; font-size: 9pt; text-align: center; }
+.om-close { background-color: #161616; border: 1px solid #4b4b4b; color: #eeeeee; width: 20px; height: 20px; font-size: 11pt; }
+.om-close:hover { background-color: #e06c75; border-color: #e06c75; color: #0c0c0c; }
+.om-empty { color: #aeaeae; font-size: 13pt; text-align: center; }
+.om-search { background-color: #161616; border: 1px solid #4b4b4b; border-radius: 0; color: #eeeeee; padding: 8px 12px; caret-color: #6b8fff; }
+.om-search:focus { border-color: #6b8fff; }
+.om-app { padding: 12px 6px; border: 1px solid transparent; }
+.om-app:hover, .om-app:focus { border-color: #4b4b4b; background-color: rgba(107, 143, 255, 0.18); }
+.om-app-label { color: #eeeeee; font-size: 9pt; text-align: center; padding-top: 6px; }

@@ -1,70 +1,16 @@
-/* OpenMono: esquinas cuadradas, lineas de 1px, un solo acento (#6b8fff) */
-.quick-settings-applet {
-    padding: 2px 8px;
-    border-radius: 0;
-    transition-duration: 0ms;
-}
-.quick-settings-applet:hover {
-    background-color: rgba(238, 238, 238, 0.08);
-}
+/* OpenMono: cuadrado y sin colores fijos, para que siga al tema (oscuro o claro) */
+.quick-settings-applet { padding: 2px 8px; border-radius: 0; transition-duration: 0ms; }
+.quick-settings-applet:hover { background-color: rgba(128, 128, 128, 0.18); }
 .quick-settings-applet:active,
-.quick-settings-applet.active {
-    background-color: rgba(107, 143, 255, 0.20);
-}
-
+.quick-settings-applet.active { background-color: rgba(107, 143, 255, 0.25); }
 .qs-popup .popup-menu-content,
-.qs-popup {
-    background-color: #161616;
-    border: 1px solid #4b4b4b;
-    border-radius: 0;
-    padding: 10px 8px;
-    box-shadow: none;
-}
-
-.qs-popup .popup-menu-item {
-    border-radius: 0;
-    padding: 10px 14px;
-    margin: 3px 4px;
-    transition-duration: 0ms;
-}
-
+.qs-popup { border-radius: 0; padding: 10px 8px; box-shadow: none; }
+.qs-popup .popup-menu-item { border-radius: 0; padding: 10px 14px; margin: 3px 4px; transition-duration: 0ms; }
 .qs-popup .popup-menu-item:hover,
-.qs-popup .popup-menu-item:active {
-    background-color: rgba(107, 143, 255, 0.16);
-}
-
-.qs-popup .popup-menu-item:active {
-    background-color: rgba(107, 143, 255, 0.28);
-}
-
-.qs-popup .popup-separator-menu-item {
-    margin: 6px 10px;
-}
-
-.qs-popup .popup-slider-menu-item {
-    padding: 12px 14px;
-}
-
-.qs-power-row {
-    spacing: 10px;
-    padding: 8px 6px;
-}
-
-.qs-power-btn {
-    padding: 10px 14px;
-    border-radius: 0;
-    background-color: #0c0c0c;
-    color: #eeeeee;
-    transition-duration: 0ms;
-    border: 1px solid #4b4b4b;
-}
-
-.qs-power-btn:hover {
-    background-color: rgba(107, 143, 255, 0.20);
-    border-color: #6b8fff;
-}
-
-.qs-power-btn:active {
-    background-color: rgba(107, 143, 255, 0.34);
-    border-color: #6b8fff;
-}
+.qs-popup .popup-menu-item:active { background-color: rgba(107, 143, 255, 0.18); }
+.qs-popup .popup-separator-menu-item { margin: 6px 10px; }
+.qs-popup .popup-slider-menu-item { padding: 12px 14px; }
+.qs-power-row { spacing: 10px; padding: 8px 6px; }
+.qs-power-btn { padding: 10px 14px; border-radius: 0; background-color: transparent; border: 1px solid rgba(128, 128, 128, 0.5); transition-duration: 0ms; }
+.qs-power-btn:hover { background-color: rgba(107, 143, 255, 0.20); border-color: #6b8fff; }
+.qs-power-btn:active { background-color: rgba(107, 143, 255, 0.34); border-color: #6b8fff; }

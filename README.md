@@ -109,6 +109,7 @@ The theme alone covers GTK, Cinnamon and window borders. These go further (user 
 
 | Part | What it does |
 |---|---|
+| `OpenMono-Cursors` | Pointer theme: sharp shapes, the cell spinner as the busy cursor |
 | `OpenMono-Icons` | Generated on your machine from the OpenMono Nerd glyphs (status, actions, places, devices, system apps as square tiles). Inherits Papirus-Dark; brand logos are left alone |
 | `openmono-osd@local` | Volume / brightness popup with a percentage and a square bar |
 | Application menu | Square lock / log out / shut down buttons (part of the theme itself) |
@@ -143,6 +144,10 @@ On the GRUB menu **Up** moves left and **Down** moves right. To change it, edit
 **Status:** `install-desktop.sh` was run end to end in a throwaway `HOME`. `gpd/install-system.sh`
 packages scripts that were used on the author's machine but has not been run in this form: read it
 before using it. The GTK 3 password prompt snippet has not been verified visually.
+
+## Mac-like layout
+
+Menu bar, Plank dock, Mission Control and Launchpad in the OpenMono style: see [`macos/`](macos/README.md).
 
 ## License
 

@@ -133,4 +133,12 @@ if [ "$APPLETS" = 1 ]; then
   fi
 fi
 
+say "Pointer theme"
+if python3 "$D/cursors/build-openmono-cursors.py" >/dev/null; then
+  gsettings set org.cinnamon.desktop.interface cursor-theme OpenMono-Cursors
+  gsettings set org.gnome.desktop.interface cursor-theme OpenMono-Cursors
+else
+  warn "cursor build failed (needs xcursorgen from x11-apps and python3-cairo)"
+fi
+
 say "Done. Reload Cinnamon with Ctrl+Alt+Esc (or log out)."

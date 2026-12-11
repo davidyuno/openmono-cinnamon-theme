@@ -1,0 +1,40 @@
+/* square tiles, 1px rules; colours are neutral so the panel follows the dark or light theme */
+.om-cc { spacing: 8px; padding: 6px 10px; width: 342px; }
+.om-cc-top, .om-cc-col, .om-cc-pair { spacing: 8px; }
+.om-cc-tile { padding: 10px; spacing: 8px; border: 1px solid rgba(128, 128, 128, 0.45); background-color: rgba(128, 128, 128, 0.10); }
+.om-cc-connect { width: 170px; spacing: 10px; }
+.om-cc-col { width: 150px; }
+.om-cc-focus { width: 128px; }
+.om-cc-row { spacing: 8px; }
+.om-cc-dot { width: 28px; height: 28px; border: 1px solid rgba(128, 128, 128, 0.55); }
+.om-cc-dot:hover { border-color: #6b8fff; }
+.om-cc-dot.om-on { background-color: #6b8fff; border-color: #6b8fff; color: #0c0c0c; }
+.om-cc-texts { width: 102px; }
+.om-cc-title { font-weight: bold; font-size: 9pt; }
+.om-cc-text { font-size: 9pt; }
+.om-cc-sub { font-size: 8pt; opacity: 160; }
+.om-cc-more:hover, .om-cc-link:hover, .om-cc-back:hover { background-color: rgba(107, 143, 255, 0.18); }
+.om-cc-small { width: 69px; height: 50px; border: 1px solid rgba(128, 128, 128, 0.45); background-color: rgba(128, 128, 128, 0.10); }
+.om-cc-small:hover { border-color: #6b8fff; }
+.om-cc-small.om-on { background-color: #6b8fff; border-color: #6b8fff; color: #0c0c0c; }
+.om-cc-smallbox { spacing: 4px; }
+.om-cc-smalltext { font-size: 7.5pt; }
+.om-cc-slider { spacing: 10px; }
+.om-cc-pct { width: 36px; font-size: 9pt; font-weight: bold; text-align: right; }
+.om-cc-track { width: 224px; height: 14px; border: 1px solid rgba(128, 128, 128, 0.55); background-color: rgba(128, 128, 128, 0.18); }
+.om-cc-fill { background-color: #6b8fff; }
+.om-cc-head { spacing: 6px; }
+.om-cc-player { spacing: 6px; }
+.om-cc-player .om-cc-texts { width: 190px; }
+.om-cc-media { width: 28px; height: 28px; border: 1px solid rgba(128, 128, 128, 0.45); }
+.om-cc-media:hover { border-color: #6b8fff; }
+.om-cc-back { spacing: 6px; padding: 4px; }
+.om-cc-switch { padding: 3px 10px; border: 1px solid rgba(128, 128, 128, 0.55); }
+.om-cc-switch.om-on { background-color: #6b8fff; border-color: #6b8fff; color: #0c0c0c; }
+.om-cc-list { spacing: 2px; }
+.om-cc-item { padding: 6px; }
+.om-cc-itemrow { spacing: 8px; width: 290px; }
+.om-cc-item:hover { background-color: rgba(107, 143, 255, 0.18); }
+.om-cc-item.om-active { background-color: rgba(107, 143, 255, 0.28); }
+.om-cc-footer { padding: 8px; border: 1px solid rgba(128, 128, 128, 0.45); }
+.om-cc-footer:hover { border-color: #6b8fff; }

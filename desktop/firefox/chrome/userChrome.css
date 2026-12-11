@@ -1,0 +1,36 @@
+/* OpenMono: square, 1px rules, one accent, OpenMono type */
+:root {
+  --om-bg: #0c0c0c; --om-surface: #161616; --om-border: #4b4b4b; --om-fg: #eeeeee; --om-accent: #6b8fff;
+  --tab-border-radius: 0px !important; --toolbarbutton-border-radius: 0px !important;
+  --border-radius-small: 0px !important; --border-radius-medium: 0px !important; --border-radius-large: 0px !important;
+  --arrowpanel-border-radius: 0px !important; --urlbar-background-border-radius: 0px !important;
+  --button-border-radius: 0px !important; --toolbar-field-border-radius: 0px !important; --urlbar-icon-border-radius: 0px !important;
+  --toolbox-bgcolor: var(--om-bg) !important; --toolbox-bgcolor-inactive: var(--om-bg) !important;
+  --lwt-accent-color: var(--om-bg) !important;
+  --toolbar-bgcolor: var(--om-surface) !important; --toolbar-color: var(--om-fg) !important;
+  --toolbar-field-background-color: var(--om-bg) !important; --toolbar-field-focus-background-color: var(--om-bg) !important;
+  --toolbar-field-color: var(--om-fg) !important;
+  --toolbar-field-border-color: var(--om-border) !important; --toolbar-field-focus-border-color: var(--om-accent) !important;
+  --focus-outline-color: var(--om-accent) !important; --color-accent-primary: var(--om-accent) !important;
+  --arrowpanel-background: var(--om-surface) !important; --arrowpanel-color: var(--om-fg) !important;
+  --arrowpanel-border-color: var(--om-border) !important;
+  --chrome-content-separator-color: var(--om-border) !important;
+}
+#navigator-toolbox, #navigator-toolbox toolbarbutton, .tab-background, #urlbar, #urlbar-background, #urlbar-input-container,
+#searchbar, menupopup, panel, .urlbarView, .urlbarView-row-inner, findbar { border-radius: 0 !important; font-family: "OpenMono" !important; }
+#navigator-toolbox { background-color: var(--om-bg) !important; border-bottom: 1px solid var(--om-border) !important; }
+#nav-bar, #PersonalToolbar { background-color: var(--om-surface) !important; }
+.tab-background { margin-block: 0 !important; border: 0 !important; box-shadow: none !important; }
+.tabbrowser-tab[selected] .tab-background { background: var(--om-surface) !important; border-top: 2px solid var(--om-accent) !important; }
+.tabbrowser-tab:not([selected]):hover .tab-background { background: #1f1f1f !important; }
+.tabbrowser-tab { border-inline-end: 1px solid #2e2e2e !important; }
+#urlbar-background { border: 1px solid var(--om-border) !important; box-shadow: none !important; }
+#urlbar[focused] > #urlbar-background, #urlbar[focused] .urlbar-background { border-color: var(--om-accent) !important; }
+.urlbar-background, .urlbar-input-container, .urlbarView, .searchbar-textbox { border-radius: 0 !important; }
+
+/* light appearance */
+@media (prefers-color-scheme: light) {
+  :root { --om-bg: #fbfbfb; --om-surface: #f2f2f2; --om-border: #d2d2d2; --om-fg: #161616; --om-accent: #3b5cf6; }
+  .tabbrowser-tab:not([selected]):hover .tab-background { background: #eaeaea !important; }
+  .tabbrowser-tab { border-inline-end: 1px solid #e0e0e0 !important; }
+}

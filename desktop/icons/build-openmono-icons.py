@@ -177,7 +177,7 @@ for n, cp in {"folder": 0xF07B, "folder-open": 0xF07C, "user-home": 0xF015, "use
               "folder-publicshare": 0xF1E0, "folder-templates": 0xF15B, "folder-remote": 0xF0C2, "inode-directory": 0xF07B, "network-workgroup": 0xF0C0,
               "network-server": 0xF233, "folder-saved-search": 0xF002, "folder-recent": 0xF1DA, "folder-github": 0xF09B, "start-here": 0xF0C9,
               "user-bookmarks": 0xF005, "folder-visiting": 0xF07C, "folder-drag-accept": 0xF07C}.items():
-    NS[n] = ("places", cp, "tileacc" if n in ("user-desktop","folder-download","folder-documents","folder-music","folder-pictures","folder-videos","folder-publicshare","folder-templates") else "acc")
+    NS[n] = ("places", cp, "tileacc" if n in ("user-trash","user-trash-full","user-desktop","folder-download","folder-documents","folder-music","folder-pictures","folder-videos","folder-publicshare","folder-templates") else "acc")
 for n, cp in {"drive-harddisk": 0xF0A0, "drive-removable-media": 0xF287, "drive-optical": 0xF192, "media-optical": 0xF192, "media-flash": 0xF287,
               "computer": 0xF108, "computer-laptop": 0xF109, "input-keyboard": 0xF11C, "input-mouse": 0xF245, "input-gaming": 0xF11B,
               "camera-photo": 0xF030, "camera-video": 0xF03D, "multimedia-player": 0xF001, "phone": 0xF10B, "printer": 0xF02F, "scanner": 0xF02F,
@@ -297,3 +297,8 @@ def main(sheet=False):
 
 if __name__ == "__main__":
     main("--sheet" in sys.argv)
+    # third party apps (square tiles with their own marks)
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-openmono-apps.py")], check=False)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-openmono-radio.py")], check=False)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-openmono-light.py")], check=False)
