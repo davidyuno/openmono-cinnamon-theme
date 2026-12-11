@@ -36,3 +36,10 @@ Touchpad gestures and a physical second monitor have not been tested.
 Night Light, Dark Mode, Auto Rotate, Screenshot, Display and Sound sliders (with %), Now Playing, and
 detail views for networks, devices and audio outputs. Wi-Fi/Bluetooth status icons come from
 `desktop/icons/build-openmono-radio.py`.
+
+## Mac shortcuts (with Kinto)
+
+Cmd+Space Launchpad, Control+Up Mission Control, Control+Down App Expose, Control+Left/Right spaces,
+Cmd+H minimize, Cmd+Control+Q lock, Cmd+Shift+3/4 screenshot, Cmd+F3 desktop. Window tiling moves to
+Control+Option+arrows.
+

@@ -40,6 +40,20 @@ def bt_for(name):
     if "disabled" in name: return rune(DIM, SLASH)
     return rune(DIM if "disconnected" in name else ON)
 
+def bell(dot=None):
+    """upright macOS-like bell; unread notifications add a dot with a clear ring around it"""
+    body = ('M8 1.2C8.6 1.2 9 1.6 9 2.2V2.6C11 3.1 12.3 4.8 12.3 7V10L13.8 11.8V12.5H2.2V11.8'
+            'L3.7 10V7C3.7 4.8 5 3.1 7 2.6V2.2C7 1.6 7.4 1.2 8 1.2Z')
+    clap = f'<path fill="{ON}" d="M6.3 13.4H9.7C9.5 14.4 8.8 15 8 15S6.5 14.4 6.3 13.4Z"/>'
+    if not dot:
+        return svg(f'<path fill="{ON}" d="{body}"/>' + clap)
+    mask = '<mask id="m"><rect width="16" height="16" fill="#fff"/><circle cx="12" cy="4" r="4.1" fill="#000"/></mask>'
+    return svg(f'<defs>{mask}</defs><path fill="{ON}" mask="url(#m)" d="{body}"/>' + clap +
+               f'<circle cx="12" cy="4" r="2.8" fill="{dot}"/>')
+
+BELLS = {"empty-notif": None, "low-notif": "#6b8fff", "normal-notif": "#6b8fff",
+         "critical-notif": "#ff5f57", "alt-critical-notif": "#6b8fff"}
+
 def main():
     count = 0
     for folder, _, files in os.walk(ROOT):
@@ -55,7 +69,10 @@ def main():
                  "blueman-tray-symbolic", "blueman-disabled-symbolic"):
         os.makedirs(ROOT + "/status", exist_ok=True)
         open(f"{ROOT}/status/{name}.svg", "w").write(bt_for(name))
-    print("wifi/bluetooth icons:", count + 6)
+    for name, dot in BELLS.items():
+        for n in (name, name + "-symbolic"):
+            open(f"{ROOT}/status/{n}.svg", "w").write(bell(dot))
+    print("status icons:", count + 6 + 2 * len(BELLS))
 
 if __name__ == "__main__":
     main()

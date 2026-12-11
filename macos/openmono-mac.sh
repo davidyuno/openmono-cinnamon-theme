@@ -26,6 +26,7 @@ copy_files() {
   # dark / light switch used by the quick settings panel
   mkdir -p "$DATA/openmono-theme/bin"
   install -m 755 "$HERE/openmono-appearance.sh" "$DATA/openmono-theme/bin/"
+  install -m 755 "$HERE/openmono-shot.sh" "$DATA/openmono-theme/bin/"
   # dotted wallpaper in both orientations (the extension picks the right one)
   local wp="$DATA/openmono-theme/wallpapers/OpenMono"
   mkdir -p "$wp"
@@ -124,6 +125,8 @@ dump = configparser.ConfigParser(interpolation=None, delimiters=("=",)); dump.op
 dump.read(sys.argv[1])
 keys = [("/", k) for k in ("panels-enabled", "panels-height", "panels-autohide", "panels-show-delay", "panels-hide-delay", "enabled-applets", "enabled-extensions", "hotcorner-layout")]
 keys.append(("desktop/wm/preferences", "button-layout"))
+keys += [("desktop/keybindings/wm", k) for k in ("switch-to-workspace-up", "switch-to-workspace-left", "switch-to-workspace-right", "push-tile-up", "push-tile-down", "push-tile-left", "push-tile-right", "minimize")]
+keys += [("desktop/keybindings/media-keys", k) for k in ("screensaver", "screenshot", "area-screenshot")]
 keys += [("gestures", k) for k in ("enabled", "swipe-up-3", "swipe-down-3", "pinch-in-4", "pinch-out-4")]
 for section, key in keys:
     path = "/org/cinnamon/" + ("" if section == "/" else section + "/") + key
@@ -175,7 +178,40 @@ if "openmono-desktop@local" not in ext:
 PY
 }
 
+# Mac shortcuts as they arrive through Kinto: Cmd = Ctrl, Control = Super, Cmd+Space = Alt+F1
+shot_key() { # id name binding argument
+  local base=org.cinnamon.desktop.keybindings path=/org/cinnamon/desktop/keybindings/custom-keybindings
+  local s="$base.custom-keybinding:$path/$1/"
+  gsettings set "$s" name "$2"; gsettings set "$s" binding "['$3']"
+  gsettings set "$s" command "$DATA/openmono-theme/bin/openmono-shot.sh$4"
+  python3 - "$1" <<'PY'
+import ast, subprocess, sys
+get = subprocess.run(["gsettings", "get", "org.cinnamon.desktop.keybindings", "custom-list"], capture_output=True, text=True, check=True).stdout
+names = ast.literal_eval(get.replace("@as ", ""))
+if sys.argv[1] not in names:
+    subprocess.run(["gsettings", "set", "org.cinnamon.desktop.keybindings", "custom-list", str(names + [sys.argv[1]])], check=True)
+PY
+}
+
+mac_keys() {
+  local wm=org.cinnamon.desktop.keybindings.wm media=org.cinnamon.desktop.keybindings.media-keys
+  gsettings set $wm switch-to-workspace-up "['<Control><Alt>Up']"          # frees Alt+F1 for Launchpad
+  gsettings set $wm switch-to-workspace-left "['<Control><Alt>Left', '<Super>Left']"
+  gsettings set $wm switch-to-workspace-right "['<Control><Alt>Right', '<Super>Right']"
+  gsettings set $wm push-tile-up "['<Super><Alt>Up']"
+  gsettings set $wm push-tile-down "['<Super><Alt>Down']"
+  gsettings set $wm push-tile-left "['<Super><Alt>Left']"
+  gsettings set $wm push-tile-right "['<Super><Alt>Right']"
+  gsettings set $wm minimize "['<Super>h']"                                # Cmd+H
+  gsettings set $media screensaver "['<Control><Alt>l', '<Primary><Super>q', 'XF86ScreenSaver', 'XF86PowerOff']"
+  gsettings set $media screenshot "['Print']"
+  gsettings set $media area-screenshot "[]"
+  shot_key om-shot      'Screenshot'      '<Primary><Shift>numbersign' ""      # Cmd+Shift+3
+  shot_key om-shot-area 'Area screenshot' '<Primary><Shift>dollar'     " area" # Cmd+Shift+4
+}
+
 shortcuts() {
+  mac_keys
   # top-left corner stays free (system menu); bottom-left: Mission Control, bottom-right: desktop
   gsettings set org.cinnamon hotcorner-layout "['expo:false:0', 'scale:false:0', '$CMD global.openmono.mission():true:150', '$CMD global.openmono.showDesktop():true:150']"
   gsettings set org.cinnamon.gestures enabled true
@@ -205,7 +241,9 @@ case "${1:-}" in
     start_plank
     say "Done. Reload Cinnamon (Ctrl+Alt+Esc) if something looks stale." ;;
   update)
-    copy_files; save_dock; say "Updated (the dock was left as it is). Reload Cinnamon to load new code." ;;
+    copy_files; save_dock; say "Updated (the dock was left as it is). Reload Cinnamon to load new code."
+    mac_keys
+    ;;
   save-dock)
     save_dock; say "Dock saved in $SAVED" ;;
   disable)

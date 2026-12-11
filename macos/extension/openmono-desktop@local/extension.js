@@ -13,9 +13,9 @@ const Util = imports.misc.util;
 
 const ANIM = 220;
 const HOTKEYS = {
-    'om-mission':   ['<Control>Up::F3', () => toggle('mission')],
-    'om-expose':    ['<Control>Down', () => toggle('app')],
-    'om-launchpad': ['F4::Super_L::Super_R', () => toggle('launchpad')],
+    'om-mission':   ['<Control>Up::<Super>Up::F3', () => toggle('mission')],
+    'om-expose':    ['<Control>Down::<Super>Down', () => toggle('app')],
+    'om-launchpad': ['F4::<Alt>F1', () => toggle('launchpad')],
     'om-desktop':   ['<Super>d', () => showDesktop()],
 };
 
@@ -399,7 +399,7 @@ class View {
     onKey(e) {
         const key = e.get_key_symbol();
         if (key === Clutter.KEY_Escape || key === Clutter.KEY_F3 ||
-            (this.mode === 'launchpad' && (key === Clutter.KEY_F4 || key === Clutter.KEY_Super_L || key === Clutter.KEY_Super_R))) {
+            (this.mode === 'launchpad' && (key === Clutter.KEY_F4 || (key === Clutter.KEY_F1 && (event.get_state() & Clutter.ModifierType.MOD1_MASK))))) {
             close();
             return Clutter.EVENT_STOP;
         }
