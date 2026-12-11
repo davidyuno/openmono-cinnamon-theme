@@ -167,3 +167,9 @@ of Cinnamon's power applet (GPL). Icons are rendered locally from the glyphs of 
 
 `desktop/terminal/install-terminal.sh` themes Ghostty (dark and light), GNOME Terminal, `ls`/eza, tmux and
 Claude Code (then pick *OpenMono* in `/theme`).
+
+## Everything at once
+
+`./install-all.sh` installs every piece (theme, mac layout, terminal, VS Code, Firefox, login, boot) and offers to
+reboot; `sudo ./install-all.sh --system` runs only the root steps. The new-computer path has not been tried on a
+fresh install.

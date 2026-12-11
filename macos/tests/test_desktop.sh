@@ -27,6 +27,10 @@ for i in empty-notif-symbolic normal-notif-symbolic blueman-active-symbolic netw
   check "icon $i comes from OpenMono" "$(E "var i=imports.gi.Gtk.IconTheme.get_default().lookup_icon(\"$i\",32,0); i && i.get_filename().indexOf(\"OpenMono\")>0")" true
 done
 
+if [ "${1:-}" = --static ]; then     # no keys are pressed
+  echo "passed: $pass  failed: $fail"; [ $fail -eq 0 ]; exit
+fi
+
 echo "--- shortcuts (as they arrive from Kinto)"
 for t in "super+Up:mission:Mission Control" "super+Down:app:App Expose" "alt+F1:launchpad:Launchpad (Cmd+Space)" "F4:launchpad:Launchpad (F4)"; do
   IFS=: read -r key want name <<<"$t"
