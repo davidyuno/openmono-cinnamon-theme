@@ -130,6 +130,8 @@ if [ "$APPLETS" = 1 ]; then
   if [ -f "$SM/3.2/graph.js" ]; then
     cp "$SM/3.2/graph.js" "$BK/sysmonitor-graph.js"
     patch -p1 -N -r - -d "$SM" < "$D/applets/sysmonitor-openmono-colors.patch" >/dev/null || warn "sysmonitor already patched or a different version"
+    cp "$SM/3.2/applet.js" "$BK/sysmonitor-applet.js"
+    patch -p1 -N -r - -d "$SM" < "$D/applets/sysmonitor-panel-size.patch" >/dev/null || warn "sysmonitor ring size already patched or a different version"
   fi
 fi
 

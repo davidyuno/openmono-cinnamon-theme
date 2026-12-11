@@ -407,7 +407,7 @@ M = {
  "com.dosbox_x.DOSBox-X": ("p","dos"), "io.github.dosbox-staging": ("p","staging"),
  "com.github.maoschanz.drawing": ("g",0xF03EB), "mintdrivers": ("g",0xF08AE), "bulky": ("g",0xF0455), "filezilla": ("p","fz"),
  "fingwit": ("g",0xF0237), "firefox": ("g",0xF269), "gufw": ("g",0xF1A11), "org.flycast.Flycast": ("p","swirl"),
- "com.mitchellh.ghostty": ("g",0xF02A0), "google-chrome": ("g",0xF268), "grub-customizer": ("p","grub"), "gtkpod": ("p","ipod"),
+ "com.mitchellh.ghostty": ("g",0xF02A0), "io.github.webterminal.App": ("g",0xF120), "google-chrome": ("g",0xF268), "grub-customizer": ("p","grub"), "gtkpod": ("p","ipod"),
  "hypnotix": ("g",0xF0502), "xviewer": ("g",0xF02E9), "io.gitlab.adhami3310.Impression": ("p","impression"), "mintlocale-im": ("g",0xF05CA),
  "toolbox": ("p","jet"), "ukuu-gtk": ("g",0xF17C), "kinto-color-48": ("g",0xF0633), "thingy": ("g",0xF02D),
  "libreoffice-startcenter": ("g",0xF376), "libreoffice-calc": ("g",0xF378), "libreoffice-draw": ("g",0xF379),

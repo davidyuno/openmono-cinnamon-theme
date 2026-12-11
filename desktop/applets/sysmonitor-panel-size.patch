@@ -1,0 +1,58 @@
+--- a/3.2/applet.js
++++ b/3.2/applet.js
+@@ -258,14 +258,11 @@
+     },
+ 
+     paint: function() {
+-        if (this.resolution_needs_update) {
+-            // Drawing area size can be reliably retrieved only in repaint callback
+-            let [area_width, area_height] = this.area.get_size();
+-            for (let i = 0; i < this.graphs.length; i++) {
+-                if (this.graphs[i])
+-                    this.updateGraphResolution(i, area_width, area_height);
+-            }
+-            this.resolution_needs_update = false;
++        // read the size on every repaint: the panel height changes with the monitor and its scale
++        let [area_width, area_height] = this.area.get_surface_size();
++        for (let i = 0; i < this.graphs.length; i++) {
++            if (this.graphs[i])
++                this.updateGraphResolution(i, area_width, area_height);
+         }
+ 
+         let cr = this.area.get_context();
+@@ -291,7 +288,14 @@
+         this.area.queue_repaint();
+     },
+ 
++    _panelSize: function() {
++        return this.panel ? this.panel.height : this._panelHeight;
++    },
++
++    // ring size follows the panel (40 px on a 56 px panel)
+     getGraphWidth: function(graph_idx) {
++        if (!this.vertical)
++            return Math.round(this._panelSize() * 0.72);
+         let graph_id = this.graph_ids[graph_idx];
+         return this["cfg_" + graph_id + "_override_graph_width"] ? this["cfg_" + graph_id + "_graph_width"] : this.cfg_graph_width;
+     },
+@@ -338,7 +342,7 @@
+         if (this.vertical)
+             this.area.set_size(-1, total_graph_width);
+         else
+-            this.area.set_size(total_graph_width, -1);
++            this.area.set_size(total_graph_width, Math.round(this._panelSize() * 0.86));
+ 
+         this.resolution_needs_update = true;
+     },
+@@ -351,6 +355,11 @@
+     },
+     
+     //Cinnamon callbacks
++    on_panel_height_changed: function() {
++        this.resizeArea();
++        this.repaint();
++    },
++
+     on_applet_clicked: function(event) {
+         if (this.cfg_onclick_program)
+             GLib.spawn_command_line_async(this.cfg_onclick_program);

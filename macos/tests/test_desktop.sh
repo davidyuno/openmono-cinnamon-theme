@@ -38,7 +38,9 @@ for t in "super+Up:mission:Mission Control" "super+Down:app:App Expose" "alt+F1:
   k Escape; check "$name closes with Esc" "$(mode)" closed
 done
 k Super_L; check "tapping Control alone does nothing" "$(mode)" closed
+added=0; if [ "$(E 'global.workspace_manager.n_workspaces')" -lt 2 ]; then E 'global.workspace_manager.append_new_workspace(false, global.get_current_time()); 1' >/dev/null; added=1; sleep 1; fi
 a=$(ws); k super+Right; b=$(ws); k super+Left; check "Control+Right changes space" "$b" "$((a+1))"; check "Control+Left goes back" "$(ws)" "$a"
+[ $added = 1 ] && E 'global.workspace_manager.remove_workspace(global.workspace_manager.get_workspace_by_index(global.workspace_manager.n_workspaces - 1), global.get_current_time()); 1' >/dev/null
 
 echo "--- window keys"
 python3 - >/dev/null 2>&1 <<'PY' & zp=$!
