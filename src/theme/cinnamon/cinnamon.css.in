@@ -1556,50 +1556,49 @@ StEntry .hint-text {
 }
 
 /* ======================================================================
- * OSD (volume, brightness, media keys)
+ * OSD (volume, brightness, media keys): icon + percentage + square bar
+ * The square bar is drawn by the openmono-osd@local extension (extras-desktop/);
+ * without it Cinnamon's native (pill shaped) bar is used with the colours below.
+ * Dark in every variant, like the site's tiles.
  * ====================================================================== */
 
 .osd-window,
 .media-keys-osd {
   text-align: center;
   font-weight: bold;
-  spacing: 1em;
-  padding: 20px 24px;
+  spacing: 18px;
+  padding: 18px 24px;
   margin: 32px;
   border-radius: 0;
-  border: 1px solid {{#dark}}{{border_strong}}{{/dark}}{{#light}}#2e2e2e{{/light}};
-  background-color: {{osd_bg@0.95}};
-  color: {{osd_fg}};
+  border: 1px solid #4b4b4b;
+  background-color: rgba(12, 12, 12, 0.96);
+  color: #eeeeee;
   min-width: 64px;
   min-height: 64px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
 }
 
-.osd-window .osd-monitor-label {
-  font-size: 3em;
-}
+.osd-window .osd-monitor-label { font-size: 3em; }
 
 .osd-window .level,
 .media-keys-osd .level {
-  height: 4px;
-  padding: 0;
-  border-radius: 0;
-  background-color: rgba(255, 255, 255, 0.15);
-  color: {{accent}};
+  min-width: 220px;
+  -barlevel-height: 10px;
+  -barlevel-background-color: #2a2a2a;
+  -barlevel-active-background-color: {{accent}};
+  -barlevel-amplify-color: #e5c07b;
+  -barlevel-amplify-separator-width: 2px;
 }
 
-.osd-window .level-bar,
-.media-keys-osd .level-bar {
-  border-radius: 0;
-  background-color: {{accent}};
-}
+.om-osd-pct { font-size: 26px; font-weight: bold; color: #eeeeee; text-align: right; }
+.om-osd-track { width: 220px; height: 14px; padding: 2px; border: 1px solid #4b4b4b; background-color: #0c0c0c; }
+.om-osd-fill { background-color: {{accent}}; }
+.om-osd-fill.om-over { background-color: #e5c07b; }
 
 .osd-window StLabel,
-.osd-window .osd-label {
-  color: {{osd_fg}};
-}
+.osd-window .osd-label { color: #eeeeee; }
 
-.osd-window StIcon { icon-size: 64px; color: {{osd_fg}}; }
+.osd-window StIcon { icon-size: 44px; color: #eeeeee; }
 
 .info-osd,
 .workspace-osd {
@@ -2482,3 +2481,47 @@ StEntry .hint-text {
   border-radius: 0;
   padding: 6px 12px;
 }
+
+/* ======================================================================
+ * Application menu, Cinnamon 6.6 (.appmenu-* classes)
+ * Square, 1px rules, one accent. Shut down = red border, not a red fill.
+ * ====================================================================== */
+.appmenu-category-button-greyed,
+.appmenu-category-button-selected,
+.appmenu-category-button,
+.appmenu-application-button-selected,
+.appmenu-application-button { padding: 6px; spacing: 4px; border-radius: 0; }
+
+.appmenu-sidebar {
+  padding: 10px 0px;
+  background-color: {{bg}};
+  border-radius: 0;
+  border-right-width: 1px;
+  border-color: {{border_strong}};
+}
+.appmenu-sidebar-button { border-radius: 0; }
+.appmenu-sidebar-button:hover { background-color: {{base}}; border-color: {{border_strong}}; }
+
+.appmenu-system-button,
+.appmenu-sidebar .appmenu-system-button {
+  padding: 8px;
+  border: 1px solid {{border_strong}};
+  border-radius: 0;
+  background-color: {{bg}};
+  color: {{strong}};
+}
+.appmenu-sidebar .appmenu-system-button-lock:hover,
+.appmenu-sidebar .appmenu-system-button-logout:hover,
+.appmenu-system-button-lock:hover,
+.appmenu-system-button-logout:hover { background-color: {{accent@0.2}}; border-color: {{accent}}; }
+
+.appmenu-system-button-shutdown,
+.appmenu-sidebar .appmenu-system-button-shutdown { background-color: {{bg}}; border-color: {{red}}; }
+.appmenu-system-button-shutdown:hover,
+.appmenu-sidebar .appmenu-system-button-shutdown:hover { background-color: {{red@0.25}}; border-color: {{red}}; }
+
+.appmenu-application-button-description { color: {{text}}; }
+.appmenu-application-button-selected,
+.appmenu-category-button-selected { background-color: {{accent@0.18}}; }
+.appmenu-category-button:hover { background-color: {{base}}; }
+.appmenu-category-button-greyed { color: {{faint}}; }

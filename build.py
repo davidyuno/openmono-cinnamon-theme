@@ -176,6 +176,11 @@ def rasterize(dist_theme):
         s = dist_theme / svg
         if s.exists():
             subprocess.run([tool, "-w", str(w), "-h", str(h), str(s), "-o", str(dist_theme / png)], check=True)
+    # System Settings → Themes shows a blank preview for "Applications" without these.
+    thumb = dist_theme / "cinnamon/thumbnail.png"
+    if thumb.exists():
+        for d in ("gtk-3.0", "gtk-4.0", "metacity-1"):
+            shutil.copy2(thumb, dist_theme / d / "thumbnail.png")
     return True
 
 

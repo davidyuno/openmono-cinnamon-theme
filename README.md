@@ -97,6 +97,53 @@ python3 build.py OpenMono     # just one
   (`sudo apt install librsvg2-bin`) and the OpenMono font installed, because the
   wallpapers contain text. The PNGs in `dist/` are already built.
 
+## Desktop extras
+
+The theme alone covers GTK, Cinnamon and window borders. These go further (user level, no sudo):
+
+```bash
+./install.sh                      # theme and fonts first
+./install-desktop.sh              # icons, menu logo, OSD, sounds, dotted wallpaper
+./install-desktop.sh --all        # + 5 % brightness keys, DD/MM/YY clock, restyled applets
+```
+
+| Part | What it does |
+|---|---|
+| `OpenMono-Icons` | Generated on your machine from the OpenMono Nerd glyphs (status, actions, places, devices, system apps as square tiles). Inherits Papirus-Dark; brand logos are left alone |
+| `openmono-osd@local` | Volume / brightness popup with a percentage and a square bar |
+| Application menu | Square lock / log out / shut down buttons (part of the theme itself) |
+| Sounds | `openmono` sound theme: Kenney Interface Sounds, pitched down and low-passed |
+| Wallpaper | Dotted grid with the prompt cursor, same as the GRUB menu |
+| `--brightness` | Brightness keys in exact 5 % steps |
+| `--clock` | Panel clock `HH:MM  DD/MM/YY` |
+| `--applets` | Battery and quick-settings applets, sysmonitor ring colours (replaces local copies, backed up) |
+
+Settings are dumped to `~/.local/share/openmono-theme-backup/<date>/` before anything changes.
+`desktop/apps/` has matching snippets for Qt (qt5ct), Alacritty, VS Code and the GTK 3 password
+prompt; copy them by hand.
+
+## Boot, login and lock screen (GPD MicroPC 2)
+
+`gpd/install-system.sh` needs root and was written for a GPD MicroPC 2, whose panel is
+natively portrait (1080x1920).
+
+![GRUB cards](docs/screenshots/grub.png)
+
+```bash
+sudo ./gpd/install-system.sh --greeter      # LightDM greeter, falls back to slick-greeter
+sudo ./gpd/install-system.sh --grub         # ONLY for portrait framebuffers: images are pre-rotated
+sudo ./gpd/install-system.sh --plymouth     # boot / shutdown spinner
+sudo ./gpd/install-system.sh --lockscreen   # lighter lock screen shade, so the wallpaper shows
+sudo ./gpd/install-system.sh --undo
+```
+
+On the GRUB menu **Up** moves left and **Down** moves right. To change it, edit
+`gpd/grub/build-grub-openmono.py` (needs Pillow and `grub-mkfont`) and run it again.
+
+**Status:** `install-desktop.sh` was run end to end in a throwaway `HOME`. `gpd/install-system.sh`
+packages scripts that were used on the author's machine but has not been run in this form: read it
+before using it. The GTK 3 password prompt snippet has not been verified visually.
+
 ## License
 
 The theme is licensed under the [GNU General Public License v3.0](LICENSE).
@@ -106,3 +153,7 @@ The OpenMono font is by Anomaly, under the
 included in this repository: the installer downloads it from the official release.
 
 The palette and style are based on openmono.com. This is not an official Anomaly project.
+
+Third-party pieces: the sounds are [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds)
+(CC0, see `desktop/sounds/KENNEY-LICENSE.txt`); `desktop/applets/power@cinnamon.org` is a modified copy
+of Cinnamon's power applet (GPL). Icons are rendered locally from the glyphs of the installed font.

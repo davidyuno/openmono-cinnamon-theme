@@ -1,0 +1,15 @@
+/* OpenMono: dialogos de gcr-prompter / pinentry (llevan CSS propio que los dejaba transparentes y con botones redondos) */
+window.dialog.background, window.dialog.background.csd, window.background.dialog {
+  background-color: #0c0c0c; color: #eeeeee; border: 1px solid #4b4b4b; border-radius: 0; box-shadow: none;
+}
+window.dialog.background label { color: #eeeeee; }
+window.dialog.background button, window.background.dialog button {
+  border-radius: 0; box-shadow: none; background-image: none; background-color: #161616; color: #eeeeee; border: 1px solid #4b4b4b;
+}
+window.dialog.background button:hover, window.background.dialog button:hover { border-color: #6b8fff; background-color: #1c1c1c; }
+window.dialog.background button.suggested-action, window.dialog.background button.default,
+window.background.dialog button.suggested-action, window.background.dialog button.default {
+  background-color: #6b8fff; color: #0c0c0c; border-color: #6b8fff;
+}
+window.dialog.background entry, window.background.dialog entry { border-radius: 0; background-color: #161616; color: #eeeeee; border: 1px solid #4b4b4b; }
+window.dialog.background entry:focus, window.background.dialog entry:focus { border-color: #6b8fff; }

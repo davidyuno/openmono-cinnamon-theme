@@ -1,0 +1,6 @@
+{
+    "uuid": "openmono-osd@local",
+    "name": "OpenMono OSD",
+    "description": "Indicador de volumen/brillo con barra cuadrada y porcentaje (estilo OpenMono)",
+    "cinnamon-version": ["6.4", "6.6"]
+}
