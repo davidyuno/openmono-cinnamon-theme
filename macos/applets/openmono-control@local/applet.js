@@ -393,6 +393,8 @@ class ControlCenter extends Applet.IconApplet {
         this.rot = new Gio.Settings({ schema_id: ROT_SCHEMA });
         this.orient = ROT_NORMAL;
         this.inputsOff = false;
+        if (global.openmonoRotationOwner) return;   // a second bar has its own copy: one sensor is enough
+        global.openmonoRotationOwner = this;
         this.rotId = this.rot.connect('changed::orientation-lock', () => { this.applyInputs(); if (this.menu.isOpen) this.render(); });
         try {
             this.sensor = Gio.Subprocess.new(['monitor-sensor', '--accel'], Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
@@ -420,6 +422,7 @@ class ControlCenter extends Applet.IconApplet {
         });
     }
     on_applet_removed_from_panel() {
+        if (global.openmonoRotationOwner === this) global.openmonoRotationOwner = null;
         if (this.rotId) this.rot.disconnect(this.rotId);
         if (this.sensor) this.sensor.force_exit();
         if (this.inputsOff) ROT_INPUTS.forEach(n => run(['xinput', 'enable', n]));

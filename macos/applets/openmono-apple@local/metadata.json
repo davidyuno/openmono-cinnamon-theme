@@ -1,1 +1,6 @@
-{ "uuid": "openmono-apple@local", "name": "OpenMono system menu", "description": "Menu bar system menu (like the Apple menu)" }
+{
+  "uuid": "openmono-apple@local",
+  "name": "OpenMono system menu",
+  "description": "Menu bar system menu (like the Apple menu)",
+  "max-instances": -1
+}

@@ -27,6 +27,7 @@ copy_files() {
   mkdir -p "$DATA/openmono-theme/bin"
   install -m 755 "$HERE/openmono-appearance.sh" "$DATA/openmono-theme/bin/"
   install -m 755 "$HERE/openmono-shot.sh" "$DATA/openmono-theme/bin/"
+  install -m 755 "$HERE/openmono-docks.sh" "$DATA/openmono-theme/bin/"
   # dotted wallpaper in both orientations (the extension picks the right one)
   local wp="$DATA/openmono-theme/wallpapers/OpenMono"
   mkdir -p "$wp"
@@ -143,7 +144,7 @@ import ast, subprocess
 def get(*a): return subprocess.run(["gsettings", "get", *a], capture_output=True, text=True, check=True).stdout.strip().replace("@as ", "")
 def put(*a): subprocess.run(["gsettings", "set", *a], check=True)
 applets = ast.literal_eval(get("org.cinnamon", "enabled-applets"))
-by = {a.split(":")[3]: a.split(":")[4] for a in applets}
+by = {a.split(":")[3]: a.split(":")[4] for a in applets if a.startswith("panel1:")}
 nxt = int(get("org.cinnamon", "next-applet-id"))
 def ident(uuid):
     global nxt
@@ -175,6 +176,36 @@ put("org.cinnamon", "enabled-applets", str(new))
 ext = ast.literal_eval(get("org.cinnamon", "enabled-extensions"))
 if "openmono-desktop@local" not in ext:
     put("org.cinnamon", "enabled-extensions", str(ext + ["openmono-desktop@local"]))
+PY
+}
+
+# Second screen: its own bar with what Cinnamon allows twice (menu, app name, Control Center, clock)
+second_bar() {
+  python3 - <<'PY'
+import ast, os, shutil, subprocess
+def get(*a): return subprocess.run(["gsettings", "get", *a], capture_output=True, text=True, check=True).stdout.strip().replace("@as ", "")
+def put(*a): subprocess.run(["gsettings", "set", *a], check=True)
+applets = ast.literal_eval(get("org.cinnamon", "enabled-applets"))
+old = {a.split(":")[3]: a.split(":")[4] for a in applets if a.startswith("panel2:")}
+first = {a.split(":")[3]: a.split(":")[4] for a in applets if a.startswith("panel1:")}
+nxt = int(get("org.cinnamon", "next-applet-id"))
+new = [a for a in applets if not a.startswith("panel2:")]
+for side, uuids in (("left", ["openmono-apple@local", "openmono-appname@local"]),
+                    ("right", ["openmono-control@local", "calendar@cinnamon.org"])):
+    for i, u in enumerate(uuids):
+        if u not in old:
+            old[u] = str(nxt); nxt += 1
+            conf = os.path.expanduser(f"~/.config/cinnamon/spices/{u}/")
+            if u in first and os.path.exists(conf + first[u] + ".json"):
+                shutil.copy(conf + first[u] + ".json", conf + old[u] + ".json")     # same clock format
+        new.append(f"panel2:{side}:{i}:{u}:{old[u]}")
+primary_panel = [p for p in ast.literal_eval(get("org.cinnamon", "panels-enabled")) if p.startswith("1:")][0]
+primary = int(primary_panel.split(":")[1])
+put("org.cinnamon", "next-applet-id", str(nxt))
+put("org.cinnamon", "enabled-applets", str(new))
+put("org.cinnamon", "panels-enabled", str([primary_panel, f"2:{0 if primary else 1}:top"]))
+for key, val in (("panels-height", "28"), ("panels-autohide", "true"), ("panels-show-delay", "0"), ("panels-hide-delay", "300")):
+    put("org.cinnamon", key, str([f"1:{val}", f"2:{val}"]))
 PY
 }
 
@@ -236,13 +267,15 @@ case "${1:-}" in
     backup
     say "Extension, applets and dock theme"; copy_files
     say "Dock"; pkill -x plank || true; sleep 0.5; dock_items; plank_settings
-    say "Menu bar"; panel_layout
+    say "Menu bar"; panel_layout; second_bar
     say "Shortcuts, hot corners and gestures"; shortcuts
     start_plank
+    "$DATA/openmono-theme/bin/openmono-docks.sh"      # second screen, if there is one
     say "Done. Reload Cinnamon (Ctrl+Alt+Esc) if something looks stale." ;;
   update)
     copy_files; save_dock; say "Updated (the dock was left as it is). Reload Cinnamon to load new code."
     mac_keys
+    second_bar
     ;;
   save-dock)
     save_dock; say "Dock saved in $SAVED" ;;

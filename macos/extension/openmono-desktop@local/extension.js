@@ -467,15 +467,17 @@ function showDesktop() {
 function placePanel() {
     const primary = Main.layoutManager.primaryIndex;
     const cur = global.settings.get_strv('panels-enabled');
+    // panel 1 follows the primary screen, panel 2 takes the other one (ignored while there is only one)
+    const other = primary === 0 ? 1 : 0;
     const next = cur.map(p => {
         const [id, , pos] = p.split(':');
-        return pos === 'top' ? id + ':' + primary + ':' + pos : p;
+        return pos === 'top' ? id + ':' + (id === '2' ? other : primary) + ':' + pos : p;
     });
     if (next.join() !== cur.join()) global.settings.set_strv('panels-enabled', next);
 }
 
 function restartPlank() {
-    Util.spawnCommandLine("sh -c 'pkill -x plank; sleep 0.5; exec setsid -f plank'");
+    Util.spawnCommandLine(GLib.get_home_dir() + '/.local/share/openmono-theme/bin/openmono-docks.sh');
 }
 
 // The dotted wallpaper has a landscape and a portrait version: follow the primary screen's orientation.

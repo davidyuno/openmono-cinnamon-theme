@@ -21,7 +21,7 @@ check "xkeysnail running"        "$(systemctl is-active xkeysnail)" active
 check "Plank dock running"       "$(pgrep -xc plank)" 1
 check "desktop extension loaded" "$(E 'typeof global.openmono.mission')" function
 for u in openmono-apple@local openmono-appname@local openmono-control@local sysmonitor@orcus notifications@cinnamon.org; do
-  check "applet $u" "$(E "imports.ui.appletManager.getRunningInstancesForUuid(\"$u\").length")" 1
+  check "applet $u" "$(E "imports.ui.appletManager.getRunningInstancesForUuid(\"$u\").length > 0")" true
 done
 for i in empty-notif-symbolic normal-notif-symbolic blueman-active-symbolic network-wireless-signal-excellent-symbolic om-control-center-symbolic om-launchpad; do
   check "icon $i comes from OpenMono" "$(E "var i=imports.gi.Gtk.IconTheme.get_default().lookup_icon(\"$i\",32,0); i && i.get_filename().indexOf(\"OpenMono\")>0")" true

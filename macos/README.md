@@ -43,3 +43,7 @@ Cmd+Space Launchpad, Control+Up Mission Control, Control+Down App Expose, Contro
 Cmd+H minimize, Cmd+Control+Q lock, Cmd+Shift+3/4 screenshot, Cmd+F3 desktop. Window tiling moves to
 Control+Option+arrows.
 
+## Two screens
+
+The other screen gets its own top bar (menu, app name, Control Center, clock; Cinnamon's status icons can only be
+in one bar) and a copy of the dock, kept by `openmono-docks.sh` on every monitor change.

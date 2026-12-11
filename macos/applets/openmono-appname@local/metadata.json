@@ -1,1 +1,6 @@
-{ "uuid": "openmono-appname@local", "name": "OpenMono active app", "description": "Name and menu of the focused application" }
+{
+  "uuid": "openmono-appname@local",
+  "name": "OpenMono active app",
+  "description": "Name and menu of the focused application",
+  "max-instances": -1
+}

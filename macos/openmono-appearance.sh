@@ -50,6 +50,10 @@ G="$HOME/.local/share/openmono-theme/terminal/gnome-terminal-colors.sh"
 
 if command -v plank >/dev/null; then
   dconf write /net/launchpad/plank/docks/dock1/theme "'$T'"
-  pkill -x plank || true; sleep 0.5; setsid -f plank >/dev/null 2>&1
+  if [ -x "$HOME/.local/share/openmono-theme/bin/openmono-docks.sh" ]; then
+    "$HOME/.local/share/openmono-theme/bin/openmono-docks.sh"       # themes both docks
+  else
+    pkill -x plank || true; sleep 0.5; setsid -f plank >/dev/null 2>&1
+  fi
 fi
 echo "$mode"
