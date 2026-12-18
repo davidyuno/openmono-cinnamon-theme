@@ -5,6 +5,55 @@ import math, os, re
 ROOT = os.path.expanduser("~/.local/share/icons/OpenMono-Icons/symbolic")
 ON, DIM = "#eeeeee", "#4b4b4b"
 
+# Symbolic icons are recoloured by the toolkit: it replaces every FILL, leaves strokes alone and drops our
+# second colour. So: filled shapes only, dimming through opacity.
+def segment(a, b, w):
+    (x1, y1), (x2, y2) = a, b
+    n = math.hypot(x2 - x1, y2 - y1) or 1
+    ux, uy = (x2 - x1) / n * w / 2, (y2 - y1) / n * w / 2
+    pts = [(x1 - ux - uy, y1 - uy + ux), (x2 + ux - uy, y2 + uy + ux), (x2 + ux + uy, y2 + uy - ux), (x1 - ux + uy, y1 - uy - ux)]
+    return "M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in pts) + "Z"
+
+def lines(d):
+    """segments of a path made of M, L, H, V and Z (absolute or relative)"""
+    out, cur, start = [], (0.0, 0.0), (0.0, 0.0)
+    for cmd, args in re.findall(r"([MmLlHhVvZz])([^MmLlHhVvZz]*)", d):
+        v = [float(x) for x in re.findall(r"-?[\d.]+", args)]
+        if cmd in "Zz":
+            out.append((cur, start)); cur = start; continue
+        step = 1 if cmd in "HhVv" else 2
+        for i in range(0, len(v), step):
+            rel = cmd.islower()
+            if cmd in "Hh": new = ((cur[0] if rel else 0) + v[i], cur[1])
+            elif cmd in "Vv": new = (cur[0], (cur[1] if rel else 0) + v[i])
+            else: new = ((cur[0] if rel else 0) + v[i], (cur[1] if rel else 0) + v[i + 1])
+            if cmd in "Mm" and i == 0: start = new
+            else: out.append((cur, new))
+            cur = new
+    return out
+
+def flatten(text):
+    def element(m):
+        tag, a = m.group(1), dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(2)))
+        extra = ""
+        color = a.get("stroke")
+        if color:
+            w, op = float(a.get("stroke-width", 1)), a.get("stroke-opacity")
+            if color == DIM: color, op = ON, "0.3"
+            alpha = f' fill-opacity="{op}"' if op else ""
+            if tag == "rect":
+                x, y, wd, h = (float(a[k]) for k in ("x", "y", "width", "height"))
+                o, i = w / 2, -w / 2
+                box = lambda g: f"M{x-g} {y-g}H{x+wd+g}V{y+h+g}H{x-g}Z"
+                extra = f'<path fill="{color}"{alpha} fill-rule="evenodd" d="{box(o)}{box(i)}"/>'
+            else:
+                extra = "".join(f'<path fill="{color}"{alpha} d="{segment(p, q, w)}"/>' for p, q in lines(a["d"]))
+        if a.get("fill", "") == "none": return extra
+        body = m.group(2)
+        body = re.sub(r'\s*stroke[\w-]*="[^"]*"', "", body).replace(f'fill="{DIM}"', f'fill="{ON}" fill-opacity="0.3"')
+        return f"<{tag}{body}/>" + extra
+    return re.sub(r"<(path|rect)((?:\s+[\w-]+=\"[^\"]*\")*)\s*/>", element, text)
+
 def svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">{body}</svg>\n'
 
@@ -47,9 +96,11 @@ def bell(dot=None):
     clap = f'<path fill="{ON}" d="M6.3 13.4H9.7C9.5 14.4 8.8 15 8 15S6.5 14.4 6.3 13.4Z"/>'
     if not dot:
         return svg(f'<path fill="{ON}" d="{body}"/>' + clap)
-    mask = '<mask id="m"><rect width="16" height="16" fill="#fff"/><circle cx="12" cy="4" r="4.1" fill="#000"/></mask>'
-    return svg(f'<defs>{mask}</defs><path fill="{ON}" mask="url(#m)" d="{body}"/>' + clap +
-               f'<circle cx="12" cy="4" r="2.8" fill="{dot}"/>')
+    # same bell with a round bite taken out of the shoulder, and the dot inside it
+    bitten = ('M8 1.2C8.2 1.2 8.35 1.3 8.4 2.4A4 4 0 0 0 12.3 7.99V10L13.8 11.8V12.5H2.2V11.8'
+              'L3.7 10V7C3.7 4.8 5 3.1 7 2.6V2.2C7 1.6 7.4 1.2 8 1.2Z')
+    kind = ' class="error"' if dot == "#ff5f57" else ""
+    return svg(f'<path fill="{ON}" d="{bitten}"/>' + clap + f'<circle{kind} cx="12" cy="4" r="2.8" fill="{dot}"/>')
 
 BELLS = {"empty-notif": None, "low-notif": "#6b8fff", "normal-notif": "#6b8fff",
          "critical-notif": "#ff5f57", "alt-critical-notif": "#6b8fff"}
@@ -72,6 +123,15 @@ def main():
     for name, dot in BELLS.items():
         for n in (name, name + "-symbolic"):
             open(f"{ROOT}/status/{n}.svg", "w").write(bell(dot))
+    fixed = 0
+    for folder, _, files in os.walk(ROOT):
+        for f in files:
+            path = os.path.join(folder, f)
+            old = open(path).read()
+            new = flatten(old)
+            if new != old:
+                open(path, "w").write(new); fixed += 1
+    print("recolour-safe:", fixed)
     print("status icons:", count + 6 + 2 * len(BELLS))
 
 if __name__ == "__main__":
